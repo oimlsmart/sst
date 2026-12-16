@@ -23,14 +23,14 @@ jobs:
     # fails this job).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: x/oimlsmart/sst-instruments }
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/sst, path: x/primmel/sst }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/primmel-ts, path: x/primmel/primmel-ts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: x/primmel/sst/package-lock.json }
       - run: npm ci
         working-directory: x/primmel/sst
@@ -57,13 +57,13 @@ jobs:
       matrix:
         instance: [acme-lc500, acme-cgm-200, acme-cgm-system, acme-md3xx, acme-rs180]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: x/oimlsmart/sst-instruments }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/sst, path: x/primmel/sst }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/primmel-ts, path: x/primmel/primmel-ts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: x/primmel/sst/package-lock.json }
       - run: npm ci
         working-directory: x/primmel/sst
@@ -89,13 +89,13 @@ jobs:
     # skipped on public CI, same doctrine as the archived repo).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: x/oimlsmart/sst-instruments }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/sst, path: x/primmel/sst }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/primmel-ts, path: x/primmel/primmel-ts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: x/primmel/sst/package-lock.json }
       - run: npm ci
         working-directory: x/primmel/sst
@@ -121,14 +121,14 @@ jobs:
     # (SMART_REPO); skipped on public CI, same doctrine as bake-freshness.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: x/oimlsmart/sst-instruments }
       # The library's npm ci resolves the declared file: dependency on the
       # framework — the checkout must exist even though this leg only
       # parses YAML.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/sst, path: x/primmel/sst }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: x/oimlsmart/sst-instruments/package-lock.json }
       - run: npm ci
         working-directory: x/oimlsmart/sst-instruments
@@ -153,13 +153,13 @@ jobs:
     # skipped on public CI, same doctrine as bake-freshness.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: x/oimlsmart/sst-instruments }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/sst, path: x/primmel/sst }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/primmel-ts, path: x/primmel/primmel-ts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: x/primmel/sst/package-lock.json }
       - run: npm ci
         working-directory: x/primmel/sst
@@ -187,13 +187,13 @@ jobs:
     # primmel/sst remains the bundle's source of truth.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: x/oimlsmart/sst-instruments }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/sst, path: x/primmel/sst }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: primmel/primmel-ts, path: x/primmel/primmel-ts }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: x/oimlsmart/sst-instruments/package-lock.json }
       - run: npm ci
         working-directory: x/primmel/sst
