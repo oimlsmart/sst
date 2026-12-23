@@ -28,7 +28,8 @@ const { title, description = SITE.description } = Astro.props
 const pageTitle = title === SITE.title ? '' : title
 ---
 
-<ShellBase title={pageTitle} description={description} brand={BRAND} nav={NAV_MODEL} footer={FOOTER}>
+<ShellBase title={pageTitle} description={description} brand={BRAND} nav={NAV_MODEL} footer={FOOTER} externalFonts={false}>
+  <link rel="stylesheet" href={`${SITE.base}/fonts/fonts.css`} slot="head" />
   <meta name="robots" content="noindex, nofollow" slot="head" />
   <MinisiteNav sections={MINISITE_SECTIONS} base={SITE.base} />
   <slot />
